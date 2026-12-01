@@ -16,8 +16,18 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from core.views.general import note_list
+
+#auth_views
+from django.contrib.auth import views as auth_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('note_list',note_list, name='notes_list'),
 
+
+    path('login/',auth_views.LoginView.as_view(template_name="auth/login.html",
+                                                    next_page='notes_list'),
+                                                    name='login_page'),
+    path('logout/',auth_views.LogoutView.as_view(next_page='login_page'),name='logout_page'),
 ]

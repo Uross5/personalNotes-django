@@ -1,0 +1,14 @@
+
+<div>
+
+    {% if request.user.is_authenticated%}
+        <h1>My notes</h1>
+        <span>{{ request.user.username }}</span>
+        <form method="POST" action="{% url 'logout_page' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+
+    {% endif %}
+
+</div>
